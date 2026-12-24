@@ -1,2 +1,4 @@
 __pycache__/
 images_out/
+.venv
+.DS_Store
