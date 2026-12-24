@@ -1,4 +1,5 @@
 from random import randint
+import platform
 from PIL import Image, ImageDraw, ImageFont
 import os
 import os.path
@@ -146,7 +147,12 @@ def main() -> None:
     print(f"L'immagine generata si trova in: {OUT_PATH}")
     print("Apertura del percorso dove sono presenti i file in corso...")
     time.sleep(0.5)
-    subprocess.Popen(r'explorer /open,"'+ OUT_PATH +'"')
+    if platform.system() == "Darwin":
+        subprocess.run(['open', OUT_PATH])
+    elif platform.system() == "Windows":
+        os.startfile(os.path.dirname(OUT_PATH))
+    else:
+        subprocess.Popen(["xdg-open", os.path.dirname(OUT_PATH)])
     print("Fine.")
 
 def DrawTabelle(tabelleGenerate: list[list[int]], tabelle: list[int], playerName: str, timeDate: str) -> None:
